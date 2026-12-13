@@ -434,6 +434,35 @@
           <div class="voice-note" role="note">No need to type long answers — a voice note on WhatsApp is just as good. Anything easier to say than tap, just send it there.</div>
         </div>
 
+        <div class="field">
+          <p style="margin:0; font-size:15px; color:var(--ink-2)"><strong style="color:var(--ink)">Anything else?</strong> No need to type it here — just tell us on WhatsApp, or on our next call. A voice note is just as good.</p>
+        </div>
+      </section>
+
+      <!-- ============ 3 · ACCOUNT BASICS ============ -->
+      <section class="card" aria-labelledby="h-account">
+        <div class="sec-head">
+          <div class="sec-num" aria-hidden="true">3</div>
+          <div>
+            <h2 id="h-account">For later — your account</h2>
+            <p>These basics let us prepare your pilot account when the time comes. The rest — team logins, tariffs and billing — we will do together at the setup meeting. <strong>No password is needed here</strong> — that is set securely when your account is created.</p>
+            <span class="tag later">Setup basics</span>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label class="flabel" for="fAgency">Agency name</label>
+            <p class="hint">Exactly as it should appear on your account.</p>
+            <input type="text" id="fAgency" placeholder="Your agency's name" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="fFullName">Your full name</label>
+            <p class="hint">The owner — the name the account is opened under.</p>
+            <input type="text" id="fFullName" placeholder="Your name" autocomplete="name" />
+          </div>
+        </div>
+
         <div class="grid2">
           <div class="field">
             <label class="flabel" for="fWhatsapp">Your WhatsApp number</label>
@@ -447,15 +476,13 @@
           </div>
         </div>
 
-        <div class="field">
-          <p style="margin:0; font-size:15px; color:var(--ink-2)"><strong style="color:var(--ink)">Anything else?</strong> No need to type it here — just tell us on WhatsApp, or on our next call. A voice note is just as good.</p>
-        </div>
+        <p class="escape" style="margin-top:14px">Short is fine — or skip this and just tell us on WhatsApp, or on our next call.</p>
       </section>
 
-      <!-- ============ 3 · LATER ============ -->
+      <!-- ============ 4 · LATER ============ -->
       <section class="card" aria-labelledby="h-later">
         <div class="sec-head">
-          <div class="sec-num" aria-hidden="true">3</div>
+          <div class="sec-num" aria-hidden="true">4</div>
           <div>
             <h2 id="h-later">Later — we will do these together</h2>
             <p>So you can see the full picture: these come at the setup meeting, after we have studied your sample job. <strong>Nothing to prepare now.</strong></p>
@@ -471,10 +498,10 @@
         </ul>
       </section>
 
-      <!-- ============ 4 · SUMMARY ============ -->
+      <!-- ============ 5 · SUMMARY ============ -->
       <section class="card" aria-labelledby="h-send">
         <div class="sec-head">
-          <div class="sec-num" aria-hidden="true">4</div>
+          <div class="sec-num" aria-hidden="true">5</div>
           <div>
             <h2 id="h-send">Your answers, ready to send</h2>
             <p>As you fill in the details above, they collect here. Copy them, download them, or send them straight to WhatsApp — whichever is easiest.</p>
@@ -519,7 +546,9 @@
           volume: document.getElementById('fVolume'),
           invoice: document.getElementById('fInvoice'),
           whatsapp: document.getElementById('fWhatsapp'),
-          email: document.getElementById('fEmail')
+          email: document.getElementById('fEmail'),
+          agency: document.getElementById('fAgency'),
+          fullName: document.getElementById('fFullName')
         };
         var pillGroups = {
           jobPattern: document.getElementById('jobPatternPills'),
@@ -622,6 +651,8 @@
           var teamSel = selectedIn(pillGroups.team);
           if (teamSel.length) { lines.push('Who updates from port / locations: ' + teamSel.join(', ')); any = true; }
           add('Expense calculation basis', singleIn(pillGroups.expenses));
+          add('Agency name', val(fields.agency));
+          add('Full name (owner)', val(fields.fullName));
           add('WhatsApp', val(fields.whatsapp));
           add('Email', val(fields.email));
           if (files.length) {
