@@ -149,7 +149,7 @@
         padding: 10px 20px; border-radius: 999px;
       }
       @media (prefers-color-scheme: dark) { label.file-btn { color: #0b1512; } }
-      input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+      input[type="file"] { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
       .filelist { list-style: none; margin: 14px 0 0; padding: 0; text-align: left; display: grid; gap: 8px; }
       .filelist li {
         display: flex; align-items: center; gap: 10px;
@@ -180,6 +180,13 @@
       .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } .grid2 .field { margin-top: 18px; } }
 
+      .voice-note {
+        background: var(--teal-soft); border-radius: 12px; padding: 12px 14px;
+        font-size: 14.5px; line-height: 1.5; color: var(--teal-strong); margin-top: 14px;
+      }
+      .voice-note strong { color: var(--teal-strong); }
+      .escape { font-size: 13px; color: var(--ink-3); margin: 6px 0 0; line-height: 1.45; }
+      [hidden] { display: none !important; }
       .pills { display: flex; flex-wrap: wrap; gap: 8px; }
       .pills button {
         font: inherit; font-size: 15px; font-weight: 500; cursor: pointer;
@@ -243,7 +250,8 @@
       </div>
 
       <h1>What we need to start — in your own time</h1>
-      <p class="lede">Assalam o Alaikum. Thank you for agreeing to work with us on this pilot. This page lists <strong>only what we need to begin</strong> — one sample job and a few details. There is no account to create and nothing is due by a date. Answer what you can, when you can; we will do the rest together in a follow-up meeting.</p>
+      <p class="lede">Assalam o Alaikum. Thank you for agreeing to work with us on this pilot. This page lists <strong>only what we need to begin</strong> — one sample job and a few details. There is no account to create and nothing is due by a date. <strong>Most answers below are just taps</strong> — no long typing. Answer what you can, when you can; we will do the rest together in a follow-up meeting.</p>
+      <div class="voice-note" role="note"><strong>No need to type long answers — a voice note on WhatsApp is just as good.</strong> If anything is easier to say than to tap or type, just send it there.</div>
 
       <div class="steps" aria-label="How this works">
         <div class="step now">
@@ -254,7 +262,7 @@
         <div class="step now">
           <span class="n">STEP 2 · NOW</span>
           <b>A few details</b>
-          <span class="d">Your job-number format and how your desk runs — short answers below.</span>
+          <span class="d">Mostly taps — just pick what fits. No long typing needed.</span>
         </div>
         <div class="step">
           <span class="n">STEP 3 · LATER</span>
@@ -335,21 +343,31 @@
           <div class="sec-num" aria-hidden="true">2</div>
           <div>
             <h2 id="h-details">A few details about your desk</h2>
-            <p>Short answers only — one line each is plenty. Skip anything you would rather discuss on the call.</p>
+            <p>Mostly taps — just pick what fits. Skip anything you would rather discuss on the call.</p>
             <span class="tag now">Answer what you can</span>
           </div>
         </div>
 
-        <div class="grid2">
-          <div class="field">
-            <label class="flabel" for="fJobFormat">Your job number — an example</label>
-            <p class="hint">Every B/L gets a job number at your desk. Show us one exactly as you write it, e.g. JOB/2026/…</p>
-            <input type="text" id="fJobFormat" placeholder="e.g. JOB/26/1042" autocomplete="off" />
+        <div class="field">
+          <span class="flabel" id="lblJobPattern">Your job number pattern</span>
+          <p class="hint">Every B/L gets a job number at your desk. Tap the pattern closest to yours.</p>
+          <div class="pills" role="group" aria-labelledby="lblJobPattern" id="jobPatternPills" data-single="true">
+            <button type="button" aria-pressed="false">JOB/YYYY/0001</button>
+            <button type="button" aria-pressed="false">JOB-YYYY-0001</button>
+            <button type="button" aria-pressed="false">YYYY/0001</button>
+            <button type="button" aria-pressed="false">My own pattern</button>
           </div>
-          <div class="field">
-            <label class="flabel" for="fJobNext">Where the sequence stands</label>
-            <p class="hint">The last job number you used, or the next one coming up — so your numbering continues without a break.</p>
-            <input type="text" id="fJobNext" placeholder="e.g. last used 1042" autocomplete="off" />
+          <div id="ownPatternWrap" hidden style="margin-top:12px">
+            <label class="flabel" for="fJobOwn" style="font-size:14.5px">Your pattern — just one example</label>
+            <input type="text" id="fJobOwn" placeholder="e.g. JOB/26/1042" autocomplete="off" />
+            <p class="escape">Short is fine — or skip this and just tell us on WhatsApp, or on our next call.</p>
+            <p class="escape">No need to type long answers — a voice note on WhatsApp is just as good.</p>
+          </div>
+          <div style="margin-top:16px">
+            <label class="flabel" for="fSeq" style="font-size:14.5px">Where the sequence stands</label>
+            <p class="hint">The last job number you used — so numbering continues without a break.</p>
+            <input type="text" id="fSeq" placeholder="e.g. JOB/26/1042" autocomplete="off" />
+            <p class="escape">Short is fine — or skip this and just tell us on WhatsApp, or on our next call.</p>
           </div>
         </div>
 
@@ -360,7 +378,9 @@
             <button type="button" aria-pressed="false">QICT</button>
             <button type="button" aria-pressed="false">SAPT</button>
             <button type="button" aria-pressed="false">KICT</button>
-            <button type="button" aria-pressed="false">Other</button>
+            <button type="button" aria-pressed="false">KPT</button>
+            <button type="button" aria-pressed="false">Karachi Gateway</button>
+            <button type="button" aria-pressed="false">Off-dock / other</button>
           </div>
         </div>
 
@@ -391,15 +411,27 @@
         </div>
 
         <div class="field">
-          <label class="flabel" for="fTeam">Who updates from the port &amp; other locations?</label>
-          <p class="hint">Your people updating statuses from their phones in real time — who would do that? Names or roles are enough.</p>
-          <textarea id="fTeam" placeholder="e.g. Two of our team at the terminal, one at the office…"></textarea>
+          <span class="flabel" id="lblTeam">Who updates from the port &amp; other locations?</span>
+          <p class="hint">Your people updating statuses from their phones in real time — tap all that apply.</p>
+          <div class="pills" role="group" aria-labelledby="lblTeam" id="teamPills">
+            <button type="button" aria-pressed="false">Terminal team</button>
+            <button type="button" aria-pressed="false">Office team</button>
+            <button type="button" aria-pressed="false">Drivers / transporters</button>
+            <button type="button" aria-pressed="false">I'll explain on the call</button>
+          </div>
         </div>
 
         <div class="field">
-          <label class="flabel" for="fExpenses">Anything about your expense calculations?</label>
-          <p class="hint">Different activities are calculated differently — anything we should understand before we look at your sheets.</p>
-          <textarea id="fExpenses" placeholder="Anything that would help us read your calculation sheets correctly…"></textarea>
+          <span class="flabel" id="lblExpenses">How are your expenses mostly calculated?</span>
+          <p class="hint">Tap the closest fit — your sheets will show us the rest.</p>
+          <div class="pills" role="group" aria-labelledby="lblExpenses" id="expensePills" data-single="true">
+            <button type="button" aria-pressed="false">Per container</button>
+            <button type="button" aria-pressed="false">Per B/L</button>
+            <button type="button" aria-pressed="false">By weight or volume</button>
+            <button type="button" aria-pressed="false">Mix of these</button>
+            <button type="button" aria-pressed="false">I'll explain on the call</button>
+          </div>
+          <div class="voice-note" role="note">No need to type long answers — a voice note on WhatsApp is just as good. Anything easier to say than tap, just send it there.</div>
         </div>
 
         <div class="grid2">
@@ -416,9 +448,7 @@
         </div>
 
         <div class="field">
-          <label class="flabel" for="fNotes">Anything else?</label>
-          <p class="hint">Anything about how your business runs that we should know early.</p>
-          <textarea id="fNotes" placeholder="In your own words…"></textarea>
+          <p style="margin:0; font-size:15px; color:var(--ink-2)"><strong style="color:var(--ink)">Anything else?</strong> No need to type it here — just tell us on WhatsApp, or on our next call. A voice note is just as good.</p>
         </div>
       </section>
 
@@ -450,7 +480,7 @@
             <p>As you fill in the details above, they collect here. Copy them, download them, or send them straight to WhatsApp — whichever is easiest.</p>
           </div>
         </div>
-        <div class="summary-box" id="summaryBox"><span class="empty">Nothing yet — your answers will appear here as you type.</span></div>
+        <div class="summary-box" id="summaryBox"><span class="empty">Nothing yet — your answers will appear here as you tap.</span></div>
         <div class="actions">
           <button type="button" class="btn-primary" id="btnWhats">Send via WhatsApp</button>
           <button type="button" class="btn-ghost" id="btnCopy">Copy answers</button>
@@ -484,17 +514,20 @@
         var copiedMsg = document.getElementById('copiedMsg');
 
         var fields = {
-          jobFormat: document.getElementById('fJobFormat'),
-          jobNext: document.getElementById('fJobNext'),
+          jobOwn: document.getElementById('fJobOwn'),
+          seq: document.getElementById('fSeq'),
           volume: document.getElementById('fVolume'),
           invoice: document.getElementById('fInvoice'),
-          team: document.getElementById('fTeam'),
-          expenses: document.getElementById('fExpenses'),
           whatsapp: document.getElementById('fWhatsapp'),
-          email: document.getElementById('fEmail'),
-          notes: document.getElementById('fNotes')
+          email: document.getElementById('fEmail')
         };
-        var otherTerminal = '';
+        var pillGroups = {
+          jobPattern: document.getElementById('jobPatternPills'),
+          terminals: document.getElementById('terminalPills'),
+          team: document.getElementById('teamPills'),
+          expenses: document.getElementById('expensePills')
+        };
+        var ownPatternWrap = document.getElementById('ownPatternWrap');
 
         function fmtSize(bytes) {
           if (bytes < 1024) return bytes + ' B';
@@ -527,21 +560,43 @@
           renderFiles(); renderSummary();
         });
 
-        var pillWrap = document.getElementById('terminalPills');
-        pillWrap.addEventListener('click', function (e) {
-          var b = e.target.closest('button');
-          if (!b) return;
-          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-          renderSummary();
-        });
+        function bindPills(wrap) {
+          if (!wrap) return;
+          var single = wrap.getAttribute('data-single') === 'true';
+          wrap.addEventListener('click', function (e) {
+            var b = e.target.closest('button');
+            if (!b) return;
+            var isOn = b.getAttribute('aria-pressed') === 'true';
+            if (single) {
+              var btns = wrap.querySelectorAll('button');
+              for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', 'false');
+              b.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+            } else {
+              b.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+            }
+            syncOwnPattern();
+            renderSummary();
+          });
+        }
+        Object.keys(pillGroups).forEach(function (k) { bindPills(pillGroups[k]); });
 
-        function terminals() {
+        function selectedIn(wrap) {
           var out = [];
-          var btns = pillWrap.querySelectorAll('button');
+          if (!wrap) return out;
+          var btns = wrap.querySelectorAll('button');
           for (var i = 0; i < btns.length; i++) {
             if (btns[i].getAttribute('aria-pressed') === 'true') out.push(btns[i].textContent.trim());
           }
           return out;
+        }
+        function singleIn(wrap) {
+          var s = selectedIn(wrap);
+          return s.length ? s[0] : '';
+        }
+        function syncOwnPattern() {
+          if (!ownPatternWrap) return;
+          var show = singleIn(pillGroups.jobPattern) === 'My own pattern';
+          ownPatternWrap.hidden = !show;
         }
 
         function val(el) { return el.value.trim(); }
@@ -552,17 +607,23 @@
           lines.push('');
           var any = false;
           function add(label, v) { if (v) { lines.push(label + ': ' + v); any = true; } }
-          add('Job number example', val(fields.jobFormat));
-          add('Sequence stands at', val(fields.jobNext));
-          var t = terminals();
+          var pattern = singleIn(pillGroups.jobPattern);
+          if (pattern === 'My own pattern') {
+            var ownVal = val(fields.jobOwn);
+            add('Job number pattern', ownVal ? 'My own pattern — ' + ownVal : 'My own pattern');
+          } else {
+            add('Job number pattern', pattern);
+          }
+          add('Sequence stands at', val(fields.seq));
+          var t = selectedIn(pillGroups.terminals);
           if (t.length) { lines.push('Terminals: ' + t.join(', ')); any = true; }
           add('B/Ls in a typical month', val(fields.volume));
           add('Invoice window', val(fields.invoice));
-          add('Team updating from port / locations', val(fields.team));
-          add('About our expense calculations', val(fields.expenses));
+          var teamSel = selectedIn(pillGroups.team);
+          if (teamSel.length) { lines.push('Who updates from port / locations: ' + teamSel.join(', ')); any = true; }
+          add('Expense calculation basis', singleIn(pillGroups.expenses));
           add('WhatsApp', val(fields.whatsapp));
           add('Email', val(fields.email));
-          add('Anything else', val(fields.notes));
           if (files.length) {
             lines.push('');
             lines.push('Sample job documents gathered (' + files.length + '):');
@@ -577,7 +638,7 @@
           if (s.any) {
             summaryBox.textContent = s.text;
           } else {
-            summaryBox.innerHTML = '<span class="empty">Nothing yet — your answers will appear here as you type.</span>';
+            summaryBox.innerHTML = '<span class="empty">Nothing yet — your answers will appear here as you tap.</span>';
           }
         }
 
