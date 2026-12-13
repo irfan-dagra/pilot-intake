@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Pilot Intake Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f6f5;
+        --surface: #ffffff;
+        --surface-2: #eef2f0;
+        --ink: #15211d;
+        --ink-2: #47564f;
+        --ink-3: #71807a;
+        --line: #d9e1dd;
+        --teal: #0d5c4d;
+        --teal-strong: #084a3e;
+        --teal-soft: #e2efeb;
+        --amber: #9a6b12;
+        --amber-soft: #faf0d7;
+        --radius: 16px;
+        --bottom-padding: 0px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1513;
+          --surface: #16201c;
+          --surface-2: #1b2823;
+          --ink: #e8efec;
+          --ink-2: #b3c2bb;
+          --ink-3: #84968d;
+          --line: #2b3a34;
+          --teal: #3ec6a7;
+          --teal-strong: #63dabb;
+          --teal-soft: #17352d;
+          --amber: #e3b959;
+          --amber-soft: #332a12;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary,
+      input:not([type="checkbox"], [type="radio"]), textarea, label.file-btn {
+        min-height: 44px;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 18px 56px; }
+
+      /* ---------- Intro ---------- */
+      .topline {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12.5px; letter-spacing: .04em; color: var(--ink-2);
+        margin-bottom: 14px;
+      }
+      .topline .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
+      .topline strong { color: var(--teal); font-weight: 600; }
+      h1 {
+        font-family: "Bricolage Grotesque", ui-sans-system, sans-serif;
+        font-size: clamp(30px, 7vw, 42px);
+        line-height: 1.08; font-weight: 800; letter-spacing: -.01em;
+        margin: 0 0 12px;
+      }
+      .lede { font-size: 17px; color: var(--ink-2); margin: 0 0 8px; max-width: 60ch; }
+      .lede strong { color: var(--ink); }
+
+      .steps {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+        margin: 22px 0 6px;
+      }
+      .step {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 14px 14px 12px;
+      }
+      .step .n {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+        color: var(--teal); display: block; margin-bottom: 5px;
+      }
+      .step b { display: block; font-size: 15px; line-height: 1.3; margin-bottom: 3px; }
+      .step span.d { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; display: block; }
+      .step.now { border-color: var(--teal); }
+      @media (max-width: 560px) {
+        .steps { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- Sections ---------- */
+      section.card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 20px; padding: 22px 20px; margin-top: 18px;
+      }
+      .sec-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+      .sec-num {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px;
+        background: var(--teal); color: #fff;
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { .sec-num { color: #0b1512; } }
+      .sec-head h2 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 22px; line-height: 1.2; font-weight: 700; margin: 2px 0 3px;
+      }
+      .sec-head p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .tag {
+        display: inline-block; font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px; font-weight: 600; letter-spacing: .03em;
+        padding: 3px 9px; border-radius: 999px; margin-top: 8px;
+      }
+      .tag.now { background: var(--teal-soft); color: var(--teal-strong); }
+      .tag.later { background: var(--amber-soft); color: var(--amber); }
+
+      /* Document checklist */
+      ul.docs { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+      ul.docs li {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--surface-2); border-radius: 12px; padding: 13px 14px;
+      }
+      ul.docs .ic {
+        flex: 0 0 auto; width: 36px; height: 36px; border-radius: 9px;
+        background: var(--surface); border: 1px solid var(--line);
+        display: flex; align-items: center; justify-content: center; color: var(--teal);
+      }
+      ul.docs b { display: block; font-size: 15.5px; line-height: 1.35; }
+      ul.docs span { display: block; font-size: 14px; color: var(--ink-2); line-height: 1.45; margin-top: 2px; }
+      .fmt {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-3);
+        display: inline-block; margin-top: 5px;
+      }
+
+      /* File picker */
+      .picker { margin-top: 18px; border: 1.5px dashed var(--line); border-radius: 14px; padding: 16px; text-align: center; }
+      .picker p { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-2); }
+      label.file-btn {
+        display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+        background: var(--teal); color: #fff; font-weight: 600; font-size: 15px;
+        padding: 10px 20px; border-radius: 999px;
+      }
+      @media (prefers-color-scheme: dark) { label.file-btn { color: #0b1512; } }
+      input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+      .filelist { list-style: none; margin: 14px 0 0; padding: 0; text-align: left; display: grid; gap: 8px; }
+      .filelist li {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--surface-2); border-radius: 10px; padding: 8px 8px 8px 12px; font-size: 14px;
+      }
+      .filelist .fname { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+      .filelist .fsize { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); flex: 0 0 auto; }
+      .filelist button {
+        flex: 0 0 auto; width: 40px; height: 40px; min-height: 40px; border: 0; border-radius: 9px;
+        background: transparent; color: var(--ink-2); font-size: 18px; cursor: pointer;
+      }
+      .picker .note { font-size: 13px; color: var(--ink-3); margin: 12px 0 0; }
+
+      /* Form */
+      .field { margin-top: 18px; }
+      .field:first-of-type { margin-top: 14px; }
+      label.flabel { display: block; font-weight: 600; font-size: 15.5px; margin-bottom: 4px; }
+      .hint { font-size: 13.5px; color: var(--ink-3); margin: 0 0 8px; }
+      input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+        padding: 11px 13px; appearance: none;
+      }
+      textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+      input:focus, select:focus, textarea:focus {
+        outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal);
+      }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } .grid2 .field { margin-top: 18px; } }
+
+      .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+      .pills button {
+        font: inherit; font-size: 15px; font-weight: 500; cursor: pointer;
+        padding: 9px 18px; border-radius: 999px; min-height: 44px;
+        background: var(--bg); color: var(--ink); border: 1.5px solid var(--line);
+      }
+      .pills button[aria-pressed="true"] {
+        background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) {
+        .pills button[aria-pressed="true"] { color: #0b1512; }
+      }
+
+      /* Later list */
+      ul.later { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; }
+      ul.later li {
+        display: flex; gap: 11px; padding: 11px 2px; border-top: 1px solid var(--line);
+        font-size: 15px; align-items: flex-start;
+      }
+      ul.later li:first-child { border-top: 0; }
+      ul.later .tick { color: var(--teal); flex: 0 0 auto; margin-top: 1px; }
+      ul.later span { color: var(--ink-2); }
+      ul.later b { color: var(--ink); font-weight: 600; }
+
+      /* Summary */
+      .summary-box {
+        background: var(--surface-2); border-radius: 14px; padding: 16px;
+        font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere;
+        min-height: 120px; margin-top: 14px;
+      }
+      .summary-box .empty { color: var(--ink-3); }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .actions button, .actions a {
+        font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 12px 20px; border-radius: 999px; min-height: 48px; text-decoration: none;
+        border: 1.5px solid var(--teal);
+      }
+      .btn-primary { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #0b1512; } }
+      .btn-ghost { background: transparent; color: var(--teal-strong); }
+      .copied { font-size: 14px; color: var(--teal-strong); font-weight: 600; align-self: center; min-height: 20px; }
+
+      .next { margin-top: 26px; padding: 0 4px; }
+      .next h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: 19px; margin: 0 0 10px; }
+      .next ol { margin: 0; padding-left: 22px; color: var(--ink-2); font-size: 15px; display: grid; gap: 6px; }
+      .next ol b { color: var(--ink); }
+      footer {
+        margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line);
+        font-size: 13.5px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="topline">
+        <strong>Pilot</strong>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Intake page</span>
+      </div>
+
+      <h1>What we need to start — in your own time</h1>
+      <p class="lede">Assalam o Alaikum. Thank you for agreeing to work with us on this pilot. This page lists <strong>only what we need to begin</strong> — one sample job and a few details. There is no account to create and nothing is due by a date. Answer what you can, when you can; we will do the rest together in a follow-up meeting.</p>
+
+      <div class="steps" aria-label="How this works">
+        <div class="step now">
+          <span class="n">STEP 1 · NOW</span>
+          <b>One sample job</b>
+          <span class="d">The full document set of a single completed job, start to finish.</span>
+        </div>
+        <div class="step now">
+          <span class="n">STEP 2 · NOW</span>
+          <b>A few details</b>
+          <span class="d">Your job-number format and how your desk runs — short answers below.</span>
+        </div>
+        <div class="step">
+          <span class="n">STEP 3 · LATER</span>
+          <b>Setup, together</b>
+          <span class="d">Team, tariffs and billing — in our next meeting, not on this page.</span>
+        </div>
+      </div>
+
+      <!-- ============ 1 · SAMPLE JOB ============ -->
+      <section class="card" aria-labelledby="h-docs">
+        <div class="sec-head">
+          <div class="sec-num" aria-hidden="true">1</div>
+          <div>
+            <h2 id="h-docs">The sample job documents</h2>
+            <p>Pick <strong>one real, completed job</strong> and share its full set — the same papers your team worked from. We will study how your process connects, from the B/L to the invoice, before we design anything.</p>
+            <span class="tag now">Needed to start</span>
+          </div>
+        </div>
+
+        <ul class="docs">
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+            <div>
+              <b>The B/L document</b>
+              <span>Where the job starts — the bill of lading you received for this job.</span>
+              <span class="fmt">PDF preferred</span>
+            </div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
+            <div>
+              <b>Documents received along the way</b>
+              <span>Whatever came in during the job — shipping line and terminal documents, the gate pass, and anything your desk kept ready to pass to the client.</span>
+              <span class="fmt">PDF preferred</span>
+            </div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
+            <div>
+              <b>Your expense &amp; calculation sheets</b>
+              <span>How the charges for this job were worked out — the calculations your team runs for the different activities and expenses.</span>
+              <span class="fmt">Excel, PDF, or a clear photo</span>
+            </div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></span>
+            <div>
+              <b>The final invoice you submitted</b>
+              <span>The invoice sent to the client for this job — the end of the journey, which your team completes within 5 days of the job finishing.</span>
+              <span class="fmt">PDF preferred</span>
+            </div>
+          </li>
+          <li>
+            <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>
+            <div>
+              <b>Anything else that belongs to this job</b>
+              <span>If a paper was part of this job, include it — a complete set teaches us more than a tidy one.</span>
+              <span class="fmt">Any format</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="picker">
+          <p><strong>Check your set before sending:</strong> gather the PDFs here to see the full list in one place.</p>
+          <label class="file-btn" for="fileInput">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Choose files
+          </label>
+          <input type="file" id="fileInput" accept=".pdf,.xls,.xlsx,.jpg,.jpeg,.png" multiple />
+          <ul class="filelist" id="fileList" aria-live="polite"></ul>
+          <p class="note">Files stay on your phone — this page does not upload them. Send the PDFs on WhatsApp, as usual, whenever you are ready.</p>
+        </div>
+      </section>
+
+      <!-- ============ 2 · DETAILS ============ -->
+      <section class="card" aria-labelledby="h-details">
+        <div class="sec-head">
+          <div class="sec-num" aria-hidden="true">2</div>
+          <div>
+            <h2 id="h-details">A few details about your desk</h2>
+            <p>Short answers only — one line each is plenty. Skip anything you would rather discuss on the call.</p>
+            <span class="tag now">Answer what you can</span>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label class="flabel" for="fJobFormat">Your job number — an example</label>
+            <p class="hint">Every B/L gets a job number at your desk. Show us one exactly as you write it, e.g. JOB/2026/…</p>
+            <input type="text" id="fJobFormat" placeholder="e.g. JOB/26/1042" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="fJobNext">Where the sequence stands</label>
+            <p class="hint">The last job number you used, or the next one coming up — so your numbering continues without a break.</p>
+            <input type="text" id="fJobNext" placeholder="e.g. last used 1042" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel" id="lblTerminals">Terminals you mostly work</span>
+          <p class="hint">Tap all that apply.</p>
+          <div class="pills" role="group" aria-labelledby="lblTerminals" id="terminalPills">
+            <button type="button" aria-pressed="false">QICT</button>
+            <button type="button" aria-pressed="false">SAPT</button>
+            <button type="button" aria-pressed="false">KICT</button>
+            <button type="button" aria-pressed="false">Other</button>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label class="flabel" for="fVolume">B/Ls in a typical month</label>
+            <p class="hint">A rough idea is enough.</p>
+            <select id="fVolume">
+              <option value="">Choose…</option>
+              <option>Under 25</option>
+              <option>25 – 50</option>
+              <option>50 – 100</option>
+              <option>100 – 200</option>
+              <option>Over 200</option>
+              <option>It varies a lot</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="flabel" for="fInvoice">Your 5-day invoice window</label>
+            <p class="hint">You submit the invoice within 5 days of the job finishing — is that 5 working days or 5 calendar days?</p>
+            <select id="fInvoice">
+              <option value="">Choose…</option>
+              <option>5 working days</option>
+              <option>5 calendar days</option>
+              <option>It depends on the client</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="fTeam">Who updates from the port &amp; other locations?</label>
+          <p class="hint">Your people updating statuses from their phones in real time — who would do that? Names or roles are enough.</p>
+          <textarea id="fTeam" placeholder="e.g. Two of our team at the terminal, one at the office…"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="fExpenses">Anything about your expense calculations?</label>
+          <p class="hint">Different activities are calculated differently — anything we should understand before we look at your sheets.</p>
+          <textarea id="fExpenses" placeholder="Anything that would help us read your calculation sheets correctly…"></textarea>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label class="flabel" for="fWhatsapp">Your WhatsApp number</label>
+            <p class="hint">For pilot updates and alarms.</p>
+            <input type="tel" id="fWhatsapp" placeholder="03xx xxxxxxx" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="fEmail">Email <span style="font-weight:400; color:var(--ink-3)">(optional)</span></label>
+            <p class="hint">Only if email suits you — WhatsApp is fine.</p>
+            <input type="email" id="fEmail" placeholder="name@example.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="fNotes">Anything else?</label>
+          <p class="hint">Anything about how your business runs that we should know early.</p>
+          <textarea id="fNotes" placeholder="In your own words…"></textarea>
+        </div>
+      </section>
+
+      <!-- ============ 3 · LATER ============ -->
+      <section class="card" aria-labelledby="h-later">
+        <div class="sec-head">
+          <div class="sec-num" aria-hidden="true">3</div>
+          <div>
+            <h2 id="h-later">Later — we will do these together</h2>
+            <p>So you can see the full picture: these come at the setup meeting, after we have studied your sample job. <strong>Nothing to prepare now.</strong></p>
+            <span class="tag later">Setup meeting</span>
+          </div>
+        </div>
+        <ul class="later">
+          <li><span class="tick" aria-hidden="true">—</span><span><b>Your team’s logins</b> — names and usernames for everyone who will work the desk, and who may see amounts.</span></li>
+          <li><span class="tick" aria-hidden="true">—</span><span><b>Your clients</b> — names exactly as they should appear on statements, and later, which clients get their own portal view.</span></li>
+          <li><span class="tick" aria-hidden="true">—</span><span><b>Your tariffs</b> — storage and detention rates per terminal and container size, free days, and your service charges per B/L.</span></li>
+          <li><span class="tick" aria-hidden="true">—</span><span><b>Billing shape</b> — invoice numbering, bill per B/L or in cycles, and your letterhead details for documents.</span></li>
+          <li><span class="tick" aria-hidden="true">—</span><span><b>Alarm preferences</b> — which deadline and money alarms you want on, so demurrage and detention never slip quietly.</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ 4 · SUMMARY ============ -->
+      <section class="card" aria-labelledby="h-send">
+        <div class="sec-head">
+          <div class="sec-num" aria-hidden="true">4</div>
+          <div>
+            <h2 id="h-send">Your answers, ready to send</h2>
+            <p>As you fill in the details above, they collect here. Copy them, download them, or send them straight to WhatsApp — whichever is easiest.</p>
+          </div>
+        </div>
+        <div class="summary-box" id="summaryBox"><span class="empty">Nothing yet — your answers will appear here as you type.</span></div>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="btnWhats">Send via WhatsApp</button>
+          <button type="button" class="btn-ghost" id="btnCopy">Copy answers</button>
+          <button type="button" class="btn-ghost" id="btnDownload">Download as file</button>
+          <span class="copied" id="copiedMsg" role="status"></span>
+        </div>
+      </section>
+
+      <div class="next">
+        <h2>What happens next</h2>
+        <ol>
+          <li><b>You send the sample job</b> — the PDFs on WhatsApp, and any answers from this page.</li>
+          <li><b>We study it</b> — your full journey mapped end to end: what is covered, what needs building.</li>
+          <li><b>We meet for setup</b> — with a plan based on your real job, and your pilot begins from there.</li>
+        </ol>
+      </div>
+
+      <footer>
+        <span>Pilot intake</span>
+        <span>Questions? Just message us on WhatsApp.</span>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var files = [];
+        var fileInput = document.getElementById('fileInput');
+        var fileList = document.getElementById('fileList');
+        var summaryBox = document.getElementById('summaryBox');
+        var copiedMsg = document.getElementById('copiedMsg');
+
+        var fields = {
+          jobFormat: document.getElementById('fJobFormat'),
+          jobNext: document.getElementById('fJobNext'),
+          volume: document.getElementById('fVolume'),
+          invoice: document.getElementById('fInvoice'),
+          team: document.getElementById('fTeam'),
+          expenses: document.getElementById('fExpenses'),
+          whatsapp: document.getElementById('fWhatsapp'),
+          email: document.getElementById('fEmail'),
+          notes: document.getElementById('fNotes')
+        };
+        var otherTerminal = '';
+
+        function fmtSize(bytes) {
+          if (bytes < 1024) return bytes + ' B';
+          if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+          return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function renderFiles() {
+          fileList.innerHTML = '';
+          files.forEach(function (f, i) {
+            var li = document.createElement('li');
+            var name = document.createElement('span');
+            name.className = 'fname'; name.textContent = f.name;
+            var size = document.createElement('span');
+            size.className = 'fsize'; size.textContent = fmtSize(f.size);
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.textContent = '×';
+            btn.setAttribute('aria-label', 'Remove ' + f.name);
+            btn.addEventListener('click', function () {
+              files.splice(i, 1); renderFiles(); renderSummary();
+            });
+            li.appendChild(name); li.appendChild(size); li.appendChild(btn);
+            fileList.appendChild(li);
+          });
+        }
+
+        fileInput.addEventListener('change', function () {
+          for (var i = 0; i < fileInput.files.length; i++) files.push(fileInput.files[i]);
+          fileInput.value = '';
+          renderFiles(); renderSummary();
+        });
+
+        var pillWrap = document.getElementById('terminalPills');
+        pillWrap.addEventListener('click', function (e) {
+          var b = e.target.closest('button');
+          if (!b) return;
+          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+          renderSummary();
+        });
+
+        function terminals() {
+          var out = [];
+          var btns = pillWrap.querySelectorAll('button');
+          for (var i = 0; i < btns.length; i++) {
+            if (btns[i].getAttribute('aria-pressed') === 'true') out.push(btns[i].textContent.trim());
+          }
+          return out;
+        }
+
+        function val(el) { return el.value.trim(); }
+
+        function buildSummary() {
+          var lines = [];
+          lines.push('Pilot — Intake answers');
+          lines.push('');
+          var any = false;
+          function add(label, v) { if (v) { lines.push(label + ': ' + v); any = true; } }
+          add('Job number example', val(fields.jobFormat));
+          add('Sequence stands at', val(fields.jobNext));
+          var t = terminals();
+          if (t.length) { lines.push('Terminals: ' + t.join(', ')); any = true; }
+          add('B/Ls in a typical month', val(fields.volume));
+          add('Invoice window', val(fields.invoice));
+          add('Team updating from port / locations', val(fields.team));
+          add('About our expense calculations', val(fields.expenses));
+          add('WhatsApp', val(fields.whatsapp));
+          add('Email', val(fields.email));
+          add('Anything else', val(fields.notes));
+          if (files.length) {
+            lines.push('');
+            lines.push('Sample job documents gathered (' + files.length + '):');
+            files.forEach(function (f) { lines.push('• ' + f.name); });
+            any = true;
+          }
+          return { text: lines.join('\n'), any: any };
+        }
+
+        function renderSummary() {
+          var s = buildSummary();
+          if (s.any) {
+            summaryBox.textContent = s.text;
+          } else {
+            summaryBox.innerHTML = '<span class="empty">Nothing yet — your answers will appear here as you type.</span>';
+          }
+        }
+
+        Object.keys(fields).forEach(function (k) {
+          fields[k].addEventListener('input', renderSummary);
+          fields[k].addEventListener('change', renderSummary);
+        });
+        renderSummary();
+
+        function flash(msg) {
+          copiedMsg.textContent = msg;
+          setTimeout(function () { copiedMsg.textContent = ''; }, 3500);
+        }
+
+        document.getElementById('btnCopy').addEventListener('click', function () {
+          var s = buildSummary();
+          if (!s.any) { flash('Add an answer or two first.'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(s.text).then(function () { flash('Copied — paste it anywhere.'); },
+              function () { fallbackCopy(s.text); });
+          } else { fallbackCopy(s.text); }
+        });
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); flash('Copied — paste it anywhere.'); }
+          catch (e) { flash('Copy did not work — long-press the answers to copy.'); }
+          document.body.removeChild(ta);
+        }
+
+        document.getElementById('btnDownload').addEventListener('click', function () {
+          var s = buildSummary();
+          if (!s.any) { flash('Add an answer or two first.'); return; }
+          var blob = new Blob([s.text], { type: 'text/plain;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = 'pilot-intake.txt';
+          document.body.appendChild(a); a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          flash('Downloaded.');
+        });
+
+        document.getElementById('btnWhats').addEventListener('click', function () {
+          var s = buildSummary();
+          if (!s.any) { flash('Add an answer or two first.'); return; }
+          var url = 'https://wa.me/?text=' + encodeURIComponent(s.text);
+          window.open(url, '_blank');
+        });
+      })();
+    </script>
+  </body>
+</html>
